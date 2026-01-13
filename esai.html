@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan Soal Esai - Pancasila</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e60000, #ffcc00, #006600);
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      padding: 20px;
+      border-bottom: 5px solid #e60000;
+    }
+    header h1 {
+      margin: 0;
+      color: #d32f2f;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .soal {
+      margin-bottom: 20px;
+    }
+    .soal p {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      resize: vertical;
+      font-size: 15px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      background: #d32f2f;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #b71c1c;
+    }
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Latihan Soal Esai - Pancasila</h1>
+  </header>
+
+  <div class="container">
+    <h2>Silakan Jawab Soal Berikut</h2>
+    <form id="quizForm">
+      <input type="text" id="nama" placeholder="Masukkan Nama Anda" required>
+
+      <div class="soal">
+        <p>1. Analisislah 
+bagaimana 
+kemajuan IPTEK 
+dapat memperkuat 
+sekaligus 
+melemahkan 
+kedaulatan NKRI! ! </p>
+        <textarea name="q1"></textarea>
+      </div>
+      <div class="soal">
+        <p>2. Analisislah 
+bagaimana 
+penggunaan media 
+sosial dapat 
+mempengaruhi 
+penerapan nilai
+nilai Pancasila 
+dalam kehidupan 
+sehari-hari! !</p>
+        <textarea name="q2"></textarea>
+      </div>
+      <div class="soal">
+        <p>3. Nilailah 
+bagaimana cara 
+generasi muda 
+memanfaatkan 
+IPTEK tanpa 
+mengabaikan 
+tanggung jawab 
+sebagai warga 
+negara. Jelaskan alasan dari 
+penilaianmu. .</p>
+        <textarea name="q3"></textarea>
+      </div>
+      <div class="soal">
+        <p>4. Rancanglah satu 
+gagasan atau 
+kegiatan yang 
+memanfaatkan 
+teknologi digital 
+untuk memperkuat 
+persatuan dan 
+kesatuan bangsa! </p>
+        <textarea name="q4"></textarea>
+      </div>
+      <div class="soal">
+        <p>5. Kemajuan IPTEK 
+membawa banyak 
+manfaat, namun 
+juga tantangan 
+bagi persatuan dan 
+kedaulatan 
+bangsa. Jelaskan 
+dua manfaat dan 
+dua tantangan 
+kemajuan IPTEK 
+bagi NKRI, serta 
+berikan 
+pendapatmu 
+bagaimana cara 
+menghadapinya! </p>
+        <textarea name="q5"></textarea>
+      </div>
+      
+
+      <button type="submit">Kirim Jawaban</button>
+    </form>
+
+    <footer>
+      <p>by @ramdani2025</p>
+    </footer>
+  </div>
+
+  <script>
+    const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScbAZoQvMsalh4mdX7gG82b2HnPRJYN8D6MM8F8eWvdInxDJA/formResponse";
+    const ENTRY_NAME = "entry.48507098";
+    const ENTRY_JAWABAN = "entry.370195014"; // gunakan 1 field Google Form panjang untuk menampung jawaban
+
+    document.getElementById("quizForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      let nama = document.getElementById("nama").value;
+      let jawaban = "";
+      for(let i=1; i<=10; i++){
+        let val = document.querySelector(`[name="q${i}"]`).value;
+        jawaban += `Soal ${i}: ${val}\n\n`;
+      }
+
+      let formData = new FormData();
+      formData.append(ENTRY_NAME, nama);
+      formData.append(ENTRY_JAWABAN, jawaban);
+
+      fetch(GOOGLE_FORM_ACTION, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+      }).then(() => {
+        alert("Jawaban berhasil dikirim!");
+        document.getElementById("quizForm").reset();
+      }).catch(() => {
+        alert("Gagal mengirim jawaban. Coba lagi.");
+      });
+    });
+  </script>
+</body>
+</html>
